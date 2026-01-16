@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abebech's Family Relationship Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .menu-section {
+            margin-bottom: 30px;
+        }
+
+        .menu-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #4ecdc4;
+            padding-bottom: 5px;
+        }
+
+        .menu-btn {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .content-area {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #e9ecef;
+        }
+
+        .family-member {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b6b;
+            transition: all 0.3s ease;
+        }
+
+        .family-member:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .relationship-score {
+            display: inline-block;
+            background: #4ecdc4;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .high-score { background: #2ecc71; }
+        .medium-score { background: #f39c12; }
+        .low-score { background: #e74c3c; }
+
+        .input-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group select:focus, .input-group input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+
+        .action-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .result-box {
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .family-tree {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Abebech's Family Relationship Engine</h1>
+            <p>Explore your family connections with advanced scoring system</p>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="menu-section">
+                    <h3>🔍 Relationships</h3>
+                    <button class="menu-btn" onclick="showAllRelationships()">Show All Relationships</button>
+                    <button class="menu-btn" onclick="showCheckRelationship()">Check Two People</button>
+                    <button class="menu-btn" onclick="showPersonDetails()">Person Details</button>
+                </div>
+
+                <div class="menu-section">
+                    <h3>📊 Analysis</h3>
+                    <button class="menu-btn" onclick="showHighestScores()">Highest Scores</button>
+                    <button class="menu-btn" onclick="showFamilyStats()">Family Statistics</button>
+                    <button class="menu-btn" onclick="showSiblings()">Show Siblings</button>
+                    <button class="menu-btn" onclick="showCousins()">Show Cousins</button>
+                </div>
+
+                <div class="menu-section">
+                    <h3>👥 Family Tree</h3>
+                    <button class="menu-btn" onclick="showFamilyTree()">Family Tree</button>
+                    <button class="menu-btn" onclick="showGenerations()">Generations</button>
+                    <button class="menu-btn" onclick="showAgeStats()">Age Statistics</button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div id="welcome-content">
+                    <h2>Welcome to Your Family Relationship Engine! 👨‍👩‍👧‍👦</h2>
+                    <p>This system helps you explore relationships in Abebech's family with advanced scoring.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">25</div>
+                            <div>Family Members</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">7</div>
+                            <div>Siblings</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">7</div>
+                            <div>Cousins</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1335</div>
+                            <div>Total Score</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dynamic-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Family data
+        const family = {
+            "Atsede": {age: 72, gender: "Female", relationship: "Grandparent", score: 80},
+            "Gashe": {age: 75, gender: "Male", relationship: "Grandparent", score: 80},
+            "Genet": {age: 45, gender: "Female", relationship: "Parent", score: 90},
+            "Girma": {age: 50, gender: "Male", relationship: "Parent", score: 90},
+            "Muluken": {age: 52, gender: "Male", relationship: "Uncle/Aunt", score: 70},
+            "Lingersh": {age: 40, gender: "Female", relationship: "Uncle/Aunt", score: 70},
+            "Banchayehu": {age: 38, gender: "Female", relationship: "Uncle/Aunt", score: 70},
+            "Trngo": {age: 30, gender: "Female", relationship: "Sibling", score: 85},
+            "Getachew": {age: 28, gender: "Male", relationship: "Sibling", score: 85},
+            "Senayit": {age: 26, gender: "Female", relationship: "Sibling", score: 85},
+            "Sndu": {age: 18, gender: "Female", relationship: "Sibling", score: 85},
+            "Alemwork": {age: 13, gender: "Female", relationship: "Sibling", score: 85},
+            "Mulusew": {age: 15, gender: "Male", relationship: "Sibling", score: 85},
+            "Tenaw": {age: 5, gender: "Male", relationship: "Sibling", score: 85},
+            "Fikir": {age: 15, gender: "Male", relationship: "Cousin", score: 60},
+            "Eyerus": {age: 18, gender: "Female", relationship: "Cousin", score: 60},
+            "Fentahun": {age: 20, gender: "Male", relationship: "Cousin", score: 60},
+            "Helen": {age: 12, gender: "Female", relationship: "Cousin", score: 60},
+            "Habtamu": {age: 26, gender: "Female", relationship: "Cousin", score: 60},
+            "Meaza": {age: 23, gender: "Female", relationship: "Cousin", score: 60},
+            "Yeshihareg": {age: 24, gender: "Female", relationship: "Cousin", score: 60}
+        };
+
+        function getScoreClass(score) {
+            if (score >= 80) return 'high-score';
+            if (score >= 60) return 'medium-score';
+            return 'low-score';
+        }
+
+        function showAllRelationships() {
+            let html = '<h2>🔗 All Relationships to Abebech</h2>';
+            let totalScore = 0;
+            
+            for (let [name, data] of Object.entries(family)) {
+                totalScore += data.score;
+                html += `
+                    <div class="family-member">
+                        <strong>${name}</strong> (age ${data.age}) → Abebech: ${data.relationship}
+                        <span class="relationship-score ${getScoreClass(data.score)}">${data.score} pts</span>
+                    </div>
+                `;
+            }
+            
+            html += `<div class="result-box"><strong>Total Family Score: ${totalScore} points</strong></div>`;
+            document.getElementById('dynamic-content').innerHTML = html;
+        }
+
+        function showCheckRelationship() {
+            let html = `
+                <h2>🔍 Check Relationship Between Two People</h2>
+                <div class="input-section">
+                    <div class="input-group">
+                        <label>First Person:</label>
+                        <select id="person1">
+                            ${Object.keys(family).map(name => `<option value="${name}">${name}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Second Person:</label>
+                        <select id="person2">
+                            <option value="Abebech">Abebech</option>
+                            ${Object.keys(family).map(name => `<option value="${name}">${name}</option>`).join('')}
+                        </select>
+                    </div>
+                    <button class="action-btn" onclick="checkRelationship()">Check Relationship</button>
+                </div>
+                <div id="relationship-result"></div>
+            `;
+            document.getElementById('dynamic-content').innerHTML = html;
+        }
+
+        function checkRelationship() {
+            const person1 = document.getElementById('person1').value;
+            const person2 = document.getElementById('person2').value;
+            
+            if (person2 === 'Abebech' && family[person1]) {
+                const data = family[person1];
+                document.getElementById('relationship-result').innerHTML = `
+                    <div class="result-box">
+                        <h3>${person1} → ${person2}</h3>
+                        <p><strong>Relationship:</strong> ${data.relationship}</p>
+                        <p><strong>Score:</strong> <span class="relationship-score ${getScoreClass(data.score)}">${data.score} points</span></p>
+                    </div>
+                `;
+            }
+        }
+
+        function showHighestScores() {
+            const sorted = Object.entries(family).sort((a, b) => b[1].score - a[1].score);
+            let html = '<h2>🏆 Highest Scoring Relationships</h2>';
+            
+            sorted.slice(0, 5).forEach(([name, data]) => {
+                html += `
+                    <div class="family-member">
+                        <strong>${name}</strong>: ${data.relationship}
+                        <span class="relationship-score ${getScoreClass(data.score)}">${data.score} pts</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('dynamic-content').innerHTML = html;
+        }
+
+        function showSiblings() {
+            const siblings = Object.entries(family).filter(([name, data]) => data.relationship === 'Sibling');
+            let html = `<h2>👫 Abebech's Siblings (${siblings.length})</h2>`;
+            
+            siblings.forEach(([name, data]) => {
+                html += `
+                    <div class="family-member">
+                        <strong>${name}</strong> (age ${data.age})
+                        <span class="relationship-score ${getScoreClass(data.score)}">${data.score} pts</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('dynamic-content').innerHTML = html;
+        }
+
+        function showCousins() {
+            const cousins = Object.entries(family).filter(([name, data]) => data.relationship === 'Cousin');
+            let html = `<h2>👨‍👩‍👧‍👦 Abebech's Cousins (${cousins.length})</h2>`;
+            
+            cousins.forEach(([name, data]) => {
+                html += `
+                    <div class="family-member">
+                        <strong>${name}</strong> (age ${data.age})
+                        <span class="relationship-score ${getScoreClass(data.score)}">${data.score} pts</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('dynamic-content').innerHTML = html;
+        }
+
+        function showFamilyStats() {
+            const totalMembers = Object.keys(family).length + 1; // +1 for Abebech
+            const totalScore = Object.values(family).reduce((sum, data) => sum + data.score, 0);
+            const avgScore = (totalScore / Object.keys(family).length).toFixed(1);
+            
+            let html = `
+                <h2>📊 Family Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${totalMembers}</div>
+                        <div>Total Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${totalScore}</div>
+                        <div>Total Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${avgScore}</div>
+                        <div>Average Score</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('dynamic-content').innerHTML = html;
+        }
+
+        function showFamilyTree() {
+            let html = `
+                <h2>🌳 Family Tree Structure</h2>
+                <div class="family-tree">
+                    <strong>Grandparents:</strong><br>
+                    ├── Atsede (72) ↔ Gashe (75)<br><br>
+                    
+                    <strong>Parents Generation:</strong><br>
+                    ├── Genet (45) ↔ Girma (50)<br>
+                    ├── Muluken (52)<br>
+                    ├── Lingersh (40)<br>
+                    └── Banchayehu (38)<br><br>
+                    
+                    <strong>Your Generation:</strong><br>
+                    ├── <strong>Abebech (21)</strong> ← YOU<br>
+                    ├── Trngo (30)<br>
+                    ├── Getachew (28)<br>
+                    ├── Senayit (26)<br>
+                    ├── Sndu (18)<br>
+                    ├── Mulusew (15)<br>
+                    ├── Alemwork (13)<br>
+                    ├── Tenaw (5)<br>
+                    └── Cousins: Habtamu, Meaza, Yeshihareg, Fentahun, Helen, Fikir, Eyerus
+                </div>
+            `;
+            
+            document.getElementById('dynamic-content').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
